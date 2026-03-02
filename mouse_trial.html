@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Trial</title>
+    <link rel="stylesheet" href="mouse.css">
+</head>
+
+<body>
+
+<div id="cursor"></div>
+
+<a href="/">Home</a>
+
+<style>
+  html, body { cursor: none; }
+
+  #cursor {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: url("images/mouse1.png") no-repeat center;
+    background-size: contain;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+  }
+</style>
+
+<script>
+const cursor = document.getElementById("cursor");
+
+const idleFrames = [
+  "images/mouse1.png",
+  "images/mouse2.png"
+];
+
+const clickFrame = "images/mouse3.png";
+
+let frameIndex = 0;
+let isClicking = false;
+
+// Follow mouse
+window.addEventListener("mousemove", (e) => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+});
+
+// Flip between mouse1 and mouse2
+setInterval(() => {
+  if (!isClicking) {
+    cursor.style.backgroundImage = `url(${idleFrames[frameIndex]})`;
+    frameIndex = (frameIndex + 1) % idleFrames.length;
+  }
+}, 250);
+
+// Click state
+window.addEventListener("mousedown", () => {
+  isClicking = true;
+  cursor.style.backgroundImage = `url(${clickFrame})`;
+});
+
+window.addEventListener("mouseup", () => {
+  isClicking = false;
+});
+</script>
+
+</body>
+</html>

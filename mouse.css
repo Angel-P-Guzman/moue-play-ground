@@ -1,0 +1,12 @@
+html, body { cursor: none; }
+
+#cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 9999;
+}
